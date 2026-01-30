@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Near Miss Dashboard</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #0f172a; /* dark navy */
+    color: #e5e7eb;
+  }
+
+  h1 {
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    color: #f8fafc;
+  }
+
+  .filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+  }
+
+  select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background: #020617;
+    color: #e5e7eb;
+  }
+
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .card {
+    background: #020617; /* card dark */
+    border-radius: 14px;
+    padding: 15px;
+    height: 340px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  }
+
+  .wide {
+    grid-column: span 2;
+  }
+
+  canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  @media (max-width: 900px) {
+    .dashboard {
+      grid-template-columns: 1fr;
+    }
+    .wide {
+      grid-column: span 1;
+    }
+  }
+</style>
+
+</head>
+
+<body>
+
+<h1>Near Miss Data Analysis Dashboard</h1>
+
+<div class="filters">
+  <select id="regionFilter">
+    <option value="All">All Regions</option>
+  </select>
+</div>
+
+<div class="dashboard">
+  <div class="card"><canvas id="categoryChart"></canvas></div>
+  <div class="card"><canvas id="behaviorChart"></canvas></div>
+  <div class="card"><canvas id="severityChart"></canvas></div>
+  <div class="card"><canvas id="regionChart"></canvas></div>
+  <div class="card wide"><canvas id="trendChart"></canvas></div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
